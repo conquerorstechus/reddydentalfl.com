@@ -2085,6 +2085,19 @@
                   return;
                 }
 
+                try {
+                  window.dataLayer = window.dataLayer || [];
+                  var sendGtag =
+                    typeof window.gtag === "function"
+                      ? window.gtag
+                      : function () { window.dataLayer.push(arguments); };
+                  sendGtag("event", "generate_lead", {
+                    form_name: "contact_request_appointment",
+                    patient_type: patientType,
+                    page_location: window.location.href,
+                  });
+                } catch (trackingError) {}
+
                 // Meta Pixel exists only after the visitor accepts tracking.
                 // No form values are sent with the event.
                 if (typeof window.fbq === "function") {
