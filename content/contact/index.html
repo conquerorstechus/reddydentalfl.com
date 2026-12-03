@@ -2096,11 +2096,6 @@
                     patient_type: patientType,
                     page_location: window.location.href,
                   });
-                  if (typeof window.fbq === "function") {
-                    window.fbq("track", "Lead", {
-                      content_name: "contact_request_appointment",
-                    });
-                  }
                 } catch (trackingError) {}
 
                 document.getElementById("success").classList.remove("hidden");
