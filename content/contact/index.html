@@ -2085,6 +2085,24 @@
                   return;
                 }
 
+                try {
+                  window.dataLayer = window.dataLayer || [];
+                  var sendGtag =
+                    typeof window.gtag === "function"
+                      ? window.gtag
+                      : function () { window.dataLayer.push(arguments); };
+                  sendGtag("event", "generate_lead", {
+                    form_name: "contact_request_appointment",
+                    patient_type: patientType,
+                    page_location: window.location.href,
+                  });
+                  if (typeof window.fbq === "function") {
+                    window.fbq("track", "Lead", {
+                      content_name: "contact_request_appointment",
+                    });
+                  }
+                } catch (trackingError) {}
+
                 document.getElementById("success").classList.remove("hidden");
                 document
                   .getElementById("success")

@@ -57,9 +57,14 @@ function CallButton({ dark = false, label, ariaLabel }: CallButtonProps) {
 
 type CallUsOfferPageProps = {
   className?: string;
+  /** GA4 generate_lead form_name; pages that reuse this form pass their own. */
+  formName?: string;
 };
 
-export default function CallUsOfferPage({ className }: CallUsOfferPageProps) {
+export default function CallUsOfferPage({
+  className,
+  formName = "google_ads_callback_request",
+}: CallUsOfferPageProps) {
   const router = useRouter();
   const locale = useLocale();
   const t = useCallUsCopy();
@@ -89,7 +94,7 @@ export default function CallUsOfferPage({ className }: CallUsOfferPageProps) {
       if (!response.ok) throw new Error("Request failed");
 
       sendGoogleEvent("generate_lead", {
-        form_name: "google_ads_callback_request",
+        form_name: formName,
         care_need: summary.trim() || "not_provided",
         page_location: window.location.href,
       });
