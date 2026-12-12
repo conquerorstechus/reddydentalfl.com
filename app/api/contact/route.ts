@@ -53,6 +53,7 @@ function buildEmailHtml(payload: {
   notes: string;
   email: string;
   lastDentalVisit: string;
+  smsOptIn: boolean;
 }) {
   const language = payload.locale === "es" ? "Spanish" : "English";
   const slots = payload.availability
@@ -72,7 +73,8 @@ function buildEmailHtml(payload: {
 <p><strong>Preferred contact:</strong> ${escapeHtml(payload.preferredContactMethod || "(none)")}</p>
 <p><strong>Availability:</strong> ${escapeHtml(slots || "(none)")}</p>
 <p><strong>How they heard about us:</strong> ${escapeHtml(labeled(HEAR_ABOUT, payload.howDidYouHearAboutUs) || "(none)")}</p>
-${lastVisit}<p><strong>Notes:</strong> ${escapeHtml(payload.notes || "(none)")}</p>
+${lastVisit}<p><strong>Text message consent:</strong> ${payload.smsOptIn ? "Yes" : "No"}</p>
+<p><strong>Notes:</strong> ${escapeHtml(payload.notes || "(none)")}</p>
 <p><strong>Source:</strong> ${escapeHtml(payload.source)}</p>`;
 }
 
@@ -100,6 +102,9 @@ export async function POST(request: Request) {
     notes: readText(record.notes),
     email: readText(record.email),
     lastDentalVisit: readText(record.lastDentalVisit),
+    smsOptIn:
+      record.smsOptIn === true ||
+      ["yes", "true", "1"].includes(readText(record.smsOptIn).toLowerCase()),
   };
 
   if (!payload.name || !payload.phoneNumber || !payload.email || !payload.patientType) {

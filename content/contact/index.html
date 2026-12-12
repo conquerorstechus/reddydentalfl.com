@@ -1828,7 +1828,9 @@
         <script>
           (function () {
             function getValue(form, key) {
-              return form.elements[key].value.trim();
+              var field = form.elements[key];
+              if (!field || typeof field.value !== "string") return "";
+              return field.value.trim();
             }
 
             function showError(inputId, errorMessage) {
@@ -2037,7 +2039,14 @@
                 document.getElementById("mathCaptchaError").classList.remove("hidden");
                 hasError = true;
               }
-              if (hasError) return;
+              if (hasError) {
+                var firstProblem = form.querySelector(
+                  ".error-input, #patientTypeError:not(.hidden), #availabilityError:not(.hidden), #mathCaptchaError:not(.hidden)",
+                );
+                if (!firstProblem) firstProblem = form;
+                firstProblem.scrollIntoView({ block: "center" });
+                return;
+              }
 
               form.classList.add("hidden");
               document.getElementById("error").classList.add("hidden");
@@ -2067,6 +2076,7 @@
                       preferredContactMethod: preferredContactMethod,
                       notes: notes,
                       email: email,
+                      smsOptIn: Boolean(form.querySelector("#smsOptIn") && form.querySelector("#smsOptIn").checked),
                       ...(patientType === "newPatient" && lastDentalVisit
                         ? { lastDentalVisit: lastDentalVisit }
                         : {}),

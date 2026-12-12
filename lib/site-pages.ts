@@ -2,6 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { buildDentistSchemaJson, shouldInjectDentistSchema } from "@/lib/dentist-schema";
 import { buildPrivacyDocument, injectPrivacyLinks } from "@/lib/privacy-page";
+import { buildTermsDocument, injectTermsLinks } from "@/lib/terms-page";
 import { CANONICAL_SITE_ORIGIN, DEFAULT_SOCIAL_IMAGE } from "@/lib/site-origin";
 import { getTrackingConsentHtml } from "@/lib/tracking-consent";
 import type { AppLocale } from "@/i18n/routing";
@@ -908,14 +909,19 @@ export async function readSiteHtml(
   locale: AppLocale = "en",
 ): Promise<string | null> {
   const isPrivacy = slug.length === 1 && slug[0] === "privacy";
-  const filePath = isPrivacy
+  const isTerms = slug.length === 1 && slug[0] === "terms";
+  const filePath = isPrivacy || isTerms
     ? path.join(CONTENT_DIR, "index.html")
     : path.join(CONTENT_DIR, ...slug, "index.html");
 
   try {
     const html = await fs.readFile(filePath, "utf8");
-    const localized = applySiteLocale(html, isPrivacy ? [] : slug, locale);
-    const page = isPrivacy ? buildPrivacyDocument(localized, locale) : localized;
+    const localized = applySiteLocale(html, isPrivacy || isTerms ? [] : slug, locale);
+    const page = isPrivacy
+      ? buildPrivacyDocument(localized, locale)
+      : isTerms
+        ? buildTermsDocument(localized, locale)
+        : localized;
     const siteOrigin = resolveSiteOrigin(origin);
     const withOg = injectOpenGraphTags(page, slug, siteOrigin, locale);
     const withCanonical = injectCanonicalLink(withOg, buildCanonicalUrl(siteOrigin, slug));
@@ -928,7 +934,8 @@ export async function readSiteHtml(
     const withBack = injectPageBackNav(withCallouts, slug, locale);
     const withLearnMore = styleLearnMoreLinks(withBack);
     const withPrivacy = injectPrivacyLinks(withLearnMore, locale);
-    const withTicker = injectZocdocTicker(withPrivacy, locale);
+    const withTerms = injectTermsLinks(withPrivacy, locale);
+    const withTicker = injectZocdocTicker(withTerms, locale);
     return injectTrackingConsent(withTicker);
   } catch {
     return null;

@@ -8,6 +8,7 @@ const INDEXABLE_APP_PATHS = [
   "/offers/call-us/",
   "/offers/no-insurance/",
   "/privacy/",
+  "/terms/",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
