@@ -16,7 +16,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const urls = new Map<string, MetadataRoute.Sitemap[number]>();
 
   for (const slug of pages) {
-    // /blog is rendered by the App Router, not the static HTML copies.
     if (slug[0] === "blog") continue;
     const path = slug.length === 0 ? "/" : `/${slug.join("/")}/`;
     urls.set(path, { url: absoluteSiteUrl(path) });

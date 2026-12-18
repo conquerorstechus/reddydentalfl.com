@@ -52,10 +52,6 @@ const PAGE_KEYS: Record<string, string[]> = {
   "technologies/intraoral-cameras": ["technologies", "intraoralCameras"],
   "technologies/panoramic-x-rays": ["technologies", "panoramicXRays"],
   "technologies/ultrasonic-scaler": ["technologies", "ultrasonicScaler"],
-  blog: ["blog", "index"],
-  "blog/cosmetic-dentistry-options-for-a-confident-smile": ["blog", "cosmeticDentistryOptions"],
-  "blog/how-to-choose-a-family-dentist-in-st-petersburg": ["blog", "howToChooseAFamilyDentist"],
-  "blog/what-to-do-in-a-dental-emergency": ["blog", "dentalEmergency"],
 };
 
 function unescapeIcu(value: string): string {

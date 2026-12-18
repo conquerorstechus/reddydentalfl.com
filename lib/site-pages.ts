@@ -35,7 +35,8 @@ export async function listSitePages(): Promise<string[][]> {
     }
 
     for (const entry of entries) {
-      if (entry.isDirectory()) {
+      // Blog articles live in content/blog/posts and are rendered by app/blog.
+      if (entry.isDirectory() && !(segments.length === 0 && entry.name === "blog")) {
         await walk(path.join(dir, entry.name), [...segments, entry.name]);
       }
     }
