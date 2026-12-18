@@ -40,6 +40,13 @@ function blockToMarkdown(node: ContentNode): string {
       return (node.content ?? [])
         .map((item) => `- ${inlineToMarkdown(item.content).replace(/\n+/g, " ").trim()}`)
         .join("\n");
+    case "orderedList":
+      return (node.content ?? [])
+        .map(
+          (item, itemIndex) =>
+            `${itemIndex + 1}. ${inlineToMarkdown(item.content).replace(/\n+/g, " ").trim()}`,
+        )
+        .join("\n");
     case "blockquote":
       return (node.content ?? [])
         .map((child) => `> ${blockToMarkdown(child)}`)
@@ -232,6 +239,19 @@ export function markdownToContent(markdown: string): ContentNode {
       continue;
     }
 
+    if (/^\d+\. /.test(line)) {
+      const items: ContentNode[] = [];
+      while (index < lines.length && /^\d+\. /.test(lines[index])) {
+        items.push({
+          type: "listItem",
+          content: [paragraph(lines[index].replace(/^\d+\. /, ""))],
+        });
+        index += 1;
+      }
+      content.push({ type: "orderedList", content: items });
+      continue;
+    }
+
     if (line.startsWith("> ")) {
       const quote: string[] = [];
       while (index < lines.length && lines[index].startsWith("> ")) {
@@ -250,7 +270,7 @@ export function markdownToContent(markdown: string): ContentNode {
     while (
       index < lines.length &&
       lines[index].trim() &&
-      !/^(#{1,6}\s|[-*] |> |\||---\s*$)/.test(lines[index])
+      !/^(#{1,6}\s|[-*] |\d+\. |> |\||---\s*$)/.test(lines[index])
     ) {
       paragraphLines.push(lines[index]);
       index += 1;

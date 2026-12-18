@@ -1,30 +1,3 @@
----
-title: "How to Tell If You Need a Root Canal: Signs, Symptoms and What to Do"
-description: "Learn the real signs you might need a root canal, what to expect, and how to handle tooth pain. Get practical steps and local dentist advice."
-slug: root-canal-signs-symptoms-when-to-see-dentist
-date: '2026-11-24'
-updated: '2026-11-24'
-category: "Dental Health"
-author: "Reddy Dental"
-tags:
-  - "root canal"
-  - "tooth pain"
-  - "dental care"
-faqs:
-  - question: "What are the most common signs you need a root canal?"
-    answer: "Severe tooth pain, sensitivity to hot or cold, swelling, and darkening of the tooth are common signs."
-  - question: "Can I avoid a root canal if the pain goes away?"
-    answer: "Pain going away can mean the nerve has died, but the infection may still be present. You should still see a dentist."
-  - question: "Is a root canal painful?"
-    answer: "Most patients say root canals are no more uncomfortable than getting a filling, thanks to modern numbing techniques."
-  - question: "How long does recovery take after a root canal?"
-    answer: "Most people feel back to normal in a few days, though mild soreness can last for a week."
-  - question: "What happens if I delay treatment for a root canal?"
-    answer: "Delaying can lead to worsening infection, abscess, and the risk of losing the tooth."
----
-
-# How to Tell If You Need a Root Canal: Signs, Symptoms and What to Do
-
 Tooth pain can make it hard to focus on anything else. If you have a toothache that will not go away, you might wonder if you need a root canal. The words “root canal” can sound intimidating, but the truth is that this treatment can save your tooth and stop the pain for good. In this post, we will cover the signs you might need a root canal, what the process involves, and what steps to take if you think you need one.
 
 ## What Is a Root Canal?
